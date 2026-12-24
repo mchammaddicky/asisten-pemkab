@@ -1,0 +1,941 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #ffffff;
+    color: #222;
+}
+
+/* Font khusus halaman depan agar tidak mengubah chatbot.php */
+body.landing-page {
+    font-family: "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif;
+}
+
+/* ==========================================================================
+   NAVBAR STYLES (STICKY + GARIS BAWAH HIJAU)
+   ========================================================================== */
+
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    height: 90px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 8%;
+    background-color: #ffffff;
+    border-bottom: none;
+    box-shadow: 0 6px 20px rgba(22, 128, 74, 0.14), 0 2px 6px rgba(11, 74, 43, 0.06);
+}
+
+.navbar::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #16804a 0%, #e0b13c 100%);
+    pointer-events: none;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 800;
+    font-size: 20px;
+    color: #16804a;
+    letter-spacing: -0.2px;
+}
+
+.logo img {
+    height: 45px;
+    width: auto;
+}
+
+.menu {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+}
+
+.menu a {
+    position: relative;
+    text-decoration: none;
+    color: #1e293b;
+    font-size: 15.5px;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    line-height: 1;
+    padding: 8px 0;
+    transition: color 0.22s ease;
+}
+
+.menu a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 2.5px;
+    border-radius: 999px;
+    background-color: #16804a;
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.25s ease;
+}
+
+.menu a:hover {
+    color: #16804a;
+}
+
+.menu a:hover::after {
+    transform: scaleX(1);
+}
+
+/* Khusus Teks & Ikon Tanya Seputar Kami */
+.menu .chatbot-link {
+    color: #16804a !important;
+    font-weight: bold;
+    display: inline-flex !important;
+    align-items: center !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+}
+
+.menu .chatbot-link:hover {
+    color: #106438 !important;
+}
+
+.menu .chatbot-link svg {
+    stroke: #16804a !important;
+    transition: stroke 0.2s ease;
+}
+
+.menu .chatbot-link:hover svg {
+    stroke: #106438 !important;
+}
+
+
+/* ==========================================================================
+   HERO SECTION STYLES (GRADASI GELAP KEHIJAUAN + TEKS PUTIH)
+   ========================================================================== */
+
+.hero {
+    height: calc(100vh - 90px);
+    min-height: 520px;
+    padding: 40px 24px;
+    background: linear-gradient(
+        135deg,
+        rgba(6, 46, 26, 0.82) 0%,
+        rgba(12, 68, 40, 0.68) 52%,
+        rgba(4, 28, 17, 0.82) 100%
+    ),
+    url("../images/bg-home.webp");
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.hero-content {
+    max-width: 780px;
+}
+
+.hero-content h1 {
+    font-size: 52px;
+    font-weight: 800;
+    line-height: 1.18;
+    letter-spacing: -0.6px;
+    color: #ffffff;
+    margin-bottom: 20px;
+    text-shadow: 0 3px 18px rgba(0, 0, 0, 0.35);
+}
+
+.hero-title-line {
+    display: inline;
+}
+
+@media (min-width: 769px) {
+    .hero-title-line {
+        display: block;
+        white-space: nowrap;
+    }
+}
+
+.hero-content p {
+    max-width: 620px;
+    margin: 0 auto;
+    font-size: 19px;
+    font-weight: 400;
+    line-height: 1.65;
+    color: rgba(241, 248, 244, 0.94);
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.28);
+}
+
+.hero-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 34px;
+    padding: 15px 30px;
+    background: linear-gradient(135deg, #1ea35f 0%, #16804a 100%);
+    color: #ffffff;
+    text-decoration: none;
+    border-radius: 999px;
+    border: 1.5px solid rgba(255, 255, 255, 0.28);
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.1px;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.32), 0 0 0 1px rgba(22, 128, 74, 0.4);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+}
+
+.hero-btn-icon {
+    flex-shrink: 0;
+}
+
+.hero-button:hover {
+    background: linear-gradient(135deg, #22b469 0%, #188c51 100%);
+    border-color: rgba(255, 255, 255, 0.52);
+    transform: translateY(-4px);
+    box-shadow: 0 16px 32px rgba(0, 0, 0, 0.38), 0 6px 16px rgba(22, 128, 74, 0.45);
+}
+
+.hero-button:active {
+    transform: translateY(-1px);
+}
+
+/* Animasi Masuk Bergantian Sekali Saat Halaman Dibuka */
+@keyframes heroFadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(22px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hero-animate {
+    animation: heroFadeUp 0.72s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-delay-1 { animation-delay: 0.08s; }
+.hero-delay-2 { animation-delay: 0.24s; }
+.hero-delay-3 { animation-delay: 0.4s; }
+
+
+/* ==========================================================================
+   FLOATING SPEED DIAL BUTTON (MULTI-OPSI) + BALON SAPAAN
+   ========================================================================== */
+
+.fab-container {
+    position: fixed !important;
+    bottom: 25px !important;
+    right: 25px !important;
+    z-index: 999999 !important;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+.fab-main-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.fab-greeting {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #ffffff;
+    color: #0f172a;
+    border: 1px solid #d1e7dd;
+    border-radius: 999px;
+    padding: 9px 10px 9px 15px;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    box-shadow: 0 10px 26px rgba(15, 23, 42, 0.2);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(12px) scale(0.95);
+    pointer-events: none;
+    transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s ease;
+}
+
+.fab-greeting::after {
+    content: "";
+    position: absolute;
+    right: -6px;
+    top: 50%;
+    width: 11px;
+    height: 11px;
+    background: #ffffff;
+    border-right: 1px solid #d1e7dd;
+    border-top: 1px solid #d1e7dd;
+    transform: translateY(-50%) rotate(45deg);
+}
+
+.fab-greeting.is-visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(0) scale(1);
+    pointer-events: auto;
+}
+
+.fab-greeting-text {
+    cursor: pointer;
+    color: #0b4a2b;
+}
+
+.fab-greeting-close {
+    background: #f1f5f9;
+    border: none;
+    color: #64748b;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    font-size: 14px;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.fab-greeting-close:hover {
+    background: #e2e8f0;
+    color: #0f172a;
+}
+
+@keyframes fabPulse {
+    0% {
+        box-shadow: 0 6px 20px rgba(22, 128, 74, 0.4), 0 0 0 0 rgba(22, 128, 74, 0.5);
+    }
+    70% {
+        box-shadow: 0 6px 20px rgba(22, 128, 74, 0.32), 0 0 0 14px rgba(22, 128, 74, 0);
+    }
+    100% {
+        box-shadow: 0 6px 20px rgba(22, 128, 74, 0.4), 0 0 0 0 rgba(22, 128, 74, 0);
+    }
+}
+
+.fab-main {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: #16804a;
+    color: #ffffff;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(22, 128, 74, 0.4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+    animation: fabPulse 2.6s ease-out infinite;
+    transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+.fab-main:hover {
+    transform: scale(1.08);
+    animation: none;
+}
+
+.fab-icon-open {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 0;
+}
+
+.fab-options {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 12px;
+    margin-bottom: 14px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(20px);
+    transition: all 0.3s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+}
+
+.fab-options.active {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.fab-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.fab-label {
+    background: rgba(15, 23, 42, 0.88);
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 6px 12px;
+    border-radius: 6px;
+    white-space: nowrap;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+.fab-btn {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    border: none;
+    color: white;
+    font-size: 18px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+    transition: transform 0.2s ease;
+    cursor: pointer;
+}
+
+.fab-btn:hover {
+    transform: scale(1.1);
+}
+
+.ai-btn { background-color: #16804a; }
+.wa-btn { background-color: #25d366; }
+.call-btn { background-color: #ea580c; }
+
+
+/* ==========================================================================
+   POP-UP CHATBOT WIDGET STYLES
+   ========================================================================== */
+
+.chat-widget-box button {
+    outline: none;
+    font-family: inherit;
+}
+
+.chat-widget-box {
+    position: fixed !important;
+    bottom: 95px !important;
+    right: 25px !important;
+    width: 380px !important;
+    height: 550px !important;
+    max-height: calc(100vh - 120px) !important;
+    background-color: #ffffff !important;
+    border-radius: 20px !important;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.18) !important;
+    z-index: 999998 !important;
+    display: none !important;
+    flex-direction: column !important;
+    overflow: hidden !important;
+    font-family: Arial, sans-serif !important;
+    border: 1px solid #e2e8f0 !important;
+}
+
+.chat-widget-header {
+    background-color: #16804a;
+    color: white;
+    padding: 16px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.chat-header-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.chat-close-btn {
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+    line-height: 1;
+    transition: opacity 0.2s ease;
+}
+
+.chat-close-btn:hover {
+    opacity: 0.8;
+}
+
+.chat-widget-body,
+#chatBody {
+    flex: 1;
+    padding: 16px;
+    overflow-y: auto;
+    background-color: #f8f9fa;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 12px;
+}
+
+.chat-bubble {
+    max-width: 82%;
+    padding: 10px 14px;
+    font-size: 13px;
+    line-height: 1.5;
+    word-wrap: break-word;
+}
+
+.bot-bubble {
+    background-color: #ffffff !important;
+    color: #333333 !important;
+    border: 1px solid #e2e8f0 !important;
+    align-self: flex-start !important;
+    border-radius: 12px 12px 12px 2px !important;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+}
+
+.user-bubble {
+    background-color: #16804a !important;
+    color: #ffffff !important;
+    align-self: flex-end !important;
+    border-radius: 12px 12px 2px 12px !important;
+    text-align: left;
+}
+
+.chat-suggestions-container {
+    display: flex;
+    gap: 8px;
+    padding: 10px 16px;
+    background: #ffffff;
+    overflow-x: auto;
+    border-top: 1px solid #e2e8f0;
+    white-space: nowrap;
+}
+
+.chat-suggestions-container::-webkit-scrollbar {
+    display: none;
+}
+
+.chip-btn {
+    background: #ffffff !important;
+    color: #16804a !important;
+    border: 1.5px solid #16804a !important;
+    padding: 6px 14px !important;
+    border-radius: 20px !important;
+    font-size: 13px !important;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.chip-btn:hover {
+    background: #16804a !important;
+    color: #ffffff !important;
+}
+
+.feedback-btn {
+    background: #ffffff !important;
+    color: #333333 !important;
+    border: 1px solid #cbd5e1 !important;
+    padding: 5px 12px !important;
+    border-radius: 8px !important;
+    font-size: 12px !important;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 6px;
+}
+
+.feedback-btn:hover {
+    background: #f1f5f9 !important;
+}
+
+.chat-widget-footer {
+    display: flex;
+    padding: 12px 16px;
+    border-top: 1px solid #e2e8f0;
+    background: #ffffff;
+    gap: 10px;
+    align-items: center;
+}
+
+.chat-widget-footer input {
+    flex: 1;
+    padding: 10px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 20px;
+    outline: none;
+    font-size: 13px;
+    transition: border-color 0.2s ease;
+}
+
+.chat-widget-footer input:focus {
+    border-color: #16804a;
+}
+
+.chat-widget-footer button {
+    background-color: #16804a !important;
+    color: white !important;
+    border: none !important;
+    padding: 10px 18px !important;
+    border-radius: 20px !important;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: bold;
+    transition: background-color 0.2s ease;
+}
+
+.chat-widget-footer button:hover {
+    background-color: #106438 !important;
+}
+
+
+/* ==========================================================================
+   MODAL ESCALATE / PENGADUAN WARGA STYLES
+   ========================================================================== */
+
+.modal-overlay {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(15, 23, 42, 0.6);
+    backdrop-filter: blur(2px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999999;
+}
+
+.modal-content {
+    background: #ffffff;
+    width: 90%;
+    max-width: 420px;
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #e2e8f0;
+    padding-bottom: 12px;
+    margin-bottom: 16px;
+}
+
+.modal-header h3 {
+    font-size: 16px;
+    color: #0f172a;
+    margin: 0;
+}
+
+.close-modal {
+    font-size: 22px;
+    cursor: pointer;
+    color: #64748b;
+    line-height: 1;
+    transition: color 0.2s ease;
+}
+
+.close-modal:hover {
+    color: #ef4444;
+}
+
+
+/* ==========================================================================
+   MATIKAN ANIMASI UNTUK PREFERS-REDUCED-MOTION
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-animate,
+    .fab-main {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+    }
+
+    .hero-button,
+    .menu a,
+    .menu a::after,
+    .fab-greeting,
+    .fab-options,
+    .fab-btn {
+        transition: none !important;
+    }
+}
+
+
+/* ==========================================================================
+   RESPONSIVE MEDIA QUERIES
+   ========================================================================== */
+
+@media (max-width: 900px) {
+    .navbar {
+        padding: 0 4%;
+    }
+
+    .menu {
+        gap: 16px;
+    }
+
+    .menu a {
+        font-size: 14px;
+    }
+
+    .hero-content h1 {
+        font-size: 38px;
+    }
+
+    .hero-content p {
+        font-size: 17px;
+    }
+}
+
+@media (max-width: 600px) {
+    .navbar {
+        height: auto;
+        min-height: 70px;
+        flex-wrap: wrap;
+        gap: 10px;
+        padding: 12px 16px;
+    }
+
+    .logo {
+        font-size: 16px;
+    }
+
+    .logo img {
+        height: 36px;
+    }
+
+    .menu {
+        width: 100%;
+        overflow-x: auto;
+        gap: 18px;
+        padding-bottom: 4px;
+        white-space: nowrap;
+    }
+
+    .hero {
+        height: auto;
+        min-height: calc(100vh - 115px);
+        padding: 48px 18px;
+    }
+
+    .hero-content h1 {
+        font-size: 30px;
+    }
+
+    .hero-content p {
+        font-size: 15.5px;
+    }
+
+    .hero-button {
+        padding: 13px 24px;
+        font-size: 15px;
+    }
+
+    .chat-widget-box {
+        right: 15px !important;
+        left: 15px !important;
+        bottom: 90px !important;
+        width: auto !important;
+        height: 75vh !important;
+        border-radius: 16px !important;
+    }
+
+    .fab-container {
+        bottom: 15px !important;
+        right: 15px !important;
+    }
+
+    .fab-greeting {
+        font-size: 12px;
+        padding: 8px 9px 8px 12px;
+    }
+}
+
+/* ==========================================================================
+   FOOTER STYLES (KHUSUS HALAMAN DEPAN)
+   ========================================================================== */
+
+.site-footer {
+    background: linear-gradient(180deg, #0b4a2b 0%, #062f1b 100%);
+    color: #e6f4ec;
+    font-family: "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif;
+    border-top: 3px solid #16804a;
+}
+
+.footer-container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 8%;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1.2fr 1fr;
+    gap: 36px;
+    padding: 48px 0 36px;
+}
+
+.footer-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.footer-logo img {
+    height: 44px;
+    width: auto;
+    background: #ffffff;
+    padding: 4px;
+    border-radius: 10px;
+}
+
+.footer-logo span {
+    font-size: 19px;
+    font-weight: 800;
+    color: #ffffff;
+    letter-spacing: -0.2px;
+}
+
+.footer-desc {
+    font-size: 14px;
+    line-height: 1.65;
+    color: rgba(230, 244, 236, 0.86);
+    max-width: 340px;
+}
+
+.footer-col h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 14px;
+    position: relative;
+    padding-bottom: 8px;
+}
+
+.footer-col h3::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 34px;
+    height: 2.5px;
+    background-color: #22b469;
+    border-radius: 999px;
+}
+
+.footer-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: rgba(230, 244, 236, 0.88);
+}
+
+.footer-list li {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.footer-list strong {
+    color: #a7f3c8;
+    font-size: 12.5px;
+    font-weight: 600;
+}
+
+.footer-link {
+    color: #ffffff;
+    text-decoration: none;
+    word-break: break-word;
+    transition: color 0.2s ease, text-decoration-color 0.2s ease;
+}
+
+.footer-link:hover {
+    color: #86efac;
+    text-decoration: underline;
+}
+
+.footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    background-color: rgba(0, 0, 0, 0.18);
+    padding: 18px 0;
+    /* Ruang aman di sisi kanan agar tidak tertutup tombol chat (FAB) */
+    padding-right: 95px;
+}
+
+.footer-bottom p {
+    font-size: 13px;
+    line-height: 1.5;
+    color: rgba(230, 244, 236, 0.82);
+}
+
+/* Responsif Tablet & HP */
+@media (max-width: 900px) {
+    .footer-container {
+        padding: 0 5%;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 28px;
+    }
+
+    .footer-brand {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 600px) {
+    .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 26px;
+        padding: 36px 0 28px;
+    }
+
+    .footer-brand {
+        grid-column: auto;
+    }
+
+    .footer-bottom {
+        /* Ruang ekstra di bawah & kanan agar teks tidak tertutup tombol FAB di HP */
+        padding: 16px 88px 82px 0;
+    }
+
+    .footer-bottom p {
+        font-size: 12.5px;
+    }
+}

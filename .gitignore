@@ -1,0 +1,7 @@
+config/groq.php
+uploads/*
+!uploads/.htaccess
+test_ai.php
+admin/buat_admin.php
+*.zip
+*.sql

@@ -1,0 +1,11 @@
+# Blokir akses HTTP langsung ke semua file di dalam folder uploads/
+# (PHP tetap bisa menyimpan file upload warga dan membacanya via admin/view_lampiran.php)
+
+<IfModule mod_authz_core.c>
+    Require all denied
+</IfModule>
+
+<IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+</IfModule>
